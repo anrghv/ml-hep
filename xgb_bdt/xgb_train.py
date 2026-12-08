@@ -27,7 +27,7 @@ if not ok:
     )
 
 # Toggles
-NEG_WEIGHT_MODE = "abs"
+# NEG_WEIGHT_MODE = "abs"
 # NEG_WEIGHT_MODE = "drop"
 isDEV = False
 # limitFiles = 1
@@ -62,7 +62,7 @@ mvaVariables = [
     # 'Lepton_pt[0]',
     'Lepton_pt[1]',
     'ptll',
-    'mll',
+    # 'mll',
     # Lowest-QGL jet kinematics
     'LowestQGLJet_pt1',
     # 'LowestQGLJet_pt2',
@@ -174,19 +174,19 @@ def build_dataframe(sampleName, subentry_files, varnames, colmap, weight_expr):
 # XGBOOST CONFIGURATIONS
 XGB_CONFIGS = {
 
-    "xgb_config_1": {
-    "n_estimators": 100,
-    "max_depth": 3,
-    "learning_rate": 0.05008107160377287,
-    "min_child_weight": 41,
-    "gamma": 0.01864371812614296,
-    "subsample": 0.5951099240132968,
-    "colsample_bytree": 0.9111947557404338,
-    "colsample_bynode": 0.9805630111435243,
-    "reg_alpha": 0.03463365205516163,
-    "reg_lambda": 2.84898057839644
-    }
-    ,
+    # "xgb_config_1": {
+    # "n_estimators": 100,
+    # "max_depth": 3,
+    # "learning_rate": 0.05008107160377287,
+    # "min_child_weight": 41,
+    # "gamma": 0.01864371812614296,
+    # "subsample": 0.5951099240132968,
+    # "colsample_bytree": 0.9111947557404338,
+    # "colsample_bynode": 0.9805630111435243,
+    # "reg_alpha": 0.03463365205516163,
+    # "reg_lambda": 2.84898057839644
+    # }
+    # ,
 
    "xgb_config_2": {
        "n_estimators": 200,
@@ -201,17 +201,17 @@ XGB_CONFIGS = {
        "reg_lambda": 2.84898057839644
        }, 
 
-   "xgb_config_3": {
-       "n_estimators": 300,
-       "max_depth": 3,
-       "learning_rate": 0.05008107160377287,
-       "min_child_weight": 20,
-       "subsample": 0.5951099240132968,
-       "colsample_bytree": 0.9111947557404338,
-       "colsample_bynode": 0.9805630111435243,
-       "reg_alpha": 0.03463365205516163,
-       "reg_lambda": 2.84898057839644
-       }
+#    "xgb_config_3": {
+#        "n_estimators": 300,
+#        "max_depth": 3,
+#        "learning_rate": 0.05008107160377287,
+#        "min_child_weight": 20,
+#        "subsample": 0.5951099240132968,
+#        "colsample_bytree": 0.9111947557404338,
+#        "colsample_bynode": 0.9805630111435243,
+#        "reg_alpha": 0.03463365205516163,
+#        "reg_lambda": 2.84898057839644
+#        }
 
 }
 # MAIN
@@ -223,7 +223,7 @@ def runJob():
 
     # LOAD EVENTS
     for sampleName, subentries in samples.items():
-         if structure[sampleName]['isData'] == 1:
+        if structure[sampleName]['isData'] == 1:
             continue
 
 
@@ -264,17 +264,17 @@ def runJob():
             w = np.asarray(data["eventWeight"], dtype=np.float64)
             y = np.full(n, isSig, dtype=np.int32)
 
-            if NEG_WEIGHT_MODE == "abs":
-                w = np.abs(w)
-            elif NEG_WEIGHT_MODE == "drop":
-                keep = w > 0
-                # X = X[keep], y = y[keep], w = w[keep]
-                X, y, w = X[keep], y[keep], w[keep]
-                if has_event_branch: 
-                    data["event"] = data["event"][keep]
-                n = keep.sum()
-            else: 
-                raise ValueError(f"Unknown NEG_WEIGHT_MODE: {NEG_WEIGHT_MODE}")
+            # if NEG_WEIGHT_MODE == "abs":
+            #     w = np.abs(w)
+            # elif NEG_WEIGHT_MODE == "drop":
+            #     keep = w > 0
+            #     # X = X[keep], y = y[keep], w = w[keep]
+            #     X, y, w = X[keep], y[keep], w[keep]
+            #     if has_event_branch: 
+            #         data["event"] = data["event"][keep]
+            #     n = keep.sum()
+            # else: 
+            #     raise ValueError(f"Unknown NEG_WEIGHT_MODE: {NEG_WEIGHT_MODE}")
 
                 # Defining alternating split (even = trian; odd = test)
             if has_event_branch:

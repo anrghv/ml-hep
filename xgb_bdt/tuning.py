@@ -29,8 +29,8 @@ print("XGB Configuration tuning script, v2")
 print("#" * 80)
 
 # ---------------- settings ----------------
-OUTPUT_DIR = os.environ.get("XGB_OUT", "/eos/user/a/araghav/xgboost/outputs_ml-hep")
-DATASET = os.path.join(OUTPUT_DIR, "xgb_Hgg_tuning.npz")
+OUTPUT_DIR = os.environ.get("XGB_OUT", "/eos/user/a/araghav/xgboost_ml-hep/")
+DATASET = os.path.join(OUTPUT_DIR, "xgb_Hgg_kfold10_dataset.npz")
 MAX_EVALS = int(os.environ.get("XGB_EVALS", 80))
 N_SPLITS = 5
 SEED = 0
@@ -44,10 +44,9 @@ N_JOBS = 4
 # ------------------------------------------
 
 d = np.load(DATASET, allow_pickle=True)
-X, y, w = d["X_train"], d["y_train"].astype(int), d["w_train"]
-X_te, y_te, w_te = d["X_test"], d["y_test"].astype(int), d["w_test"]
+X, y, w = d["X_tr"], d["y_tr"].astype(int), d["w_tr"]
+X_te, y_te, w_te = d["X_te"], d["y_te"].astype(int), d["w_te"]
 
-# class-normalised training weights (same as xgb_train.py), optional clipping first
 w_norm = w.copy()
 for cls in (0, 1):
     m = y == cls
@@ -66,7 +65,7 @@ def auc(yy, s, ww):
 
 space = {
     "max_depth":        hp.quniform("max_depth", 2, 6, 1),
-    "n_estimators":     hp.quniform("n_estimators", 50, 600, 25),
+    "n_estimators":     hp.quniform("n_estimators", 50, 800, 25),
     "learning_rate":    hp.loguniform("learning_rate", np.log(0.01), np.log(0.2)),
     "min_child_weight": hp.quniform("min_child_weight", 5, 50, 1),
     "gamma":            hp.uniform("gamma", 0, 5),
@@ -163,5 +162,5 @@ print(f"KS p-value train vs test  signal: {np.mean(ks_sig):.3f}  "
 
 with open(os.path.join(OUTPUT_DIR, "xgb_best_params_v2.json"), "w") as f:
     json.dump(best, f, indent=4)
-with open(os.path.join(OUTPUT_DIR, "xgb_hyperopt_trials_v2.pkl"), "wb") as f:
-    pickle.dump(trials, f)
+# with open(os.path.join(OUTPUT_DIR, "xgb_hyperopt_trials_v2.pkl"), "wb") as f:
+#     pickle.dump(trials, f)

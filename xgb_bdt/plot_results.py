@@ -11,7 +11,10 @@ import xgboost as xgb
 from scipy.stats import kstwobign
 from sklearn.metrics import roc_curve, roc_auc_score
 
-N_FOLDS = 10   # must match the training script
+# from k_xgb import N_FOLDS
+
+
+N_FOLDS = 5   # must match the training script
 INPUT_DIR = "/eos/user/a/araghav/xgboost_ml-hep"
 OUTPUT_DIR = "/eos/user/a/araghav/www/BDT/plots_bdt_xgboost"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
